@@ -1,0 +1,182 @@
+{
+    "theme": "light_neutral_canvas_slate_sidebar",
+    "app_name": "AdGrowGen",
+    "archetype": "ARCHETYPE_4_SWISS_HIGH_CONTRAST_PERFORMANCE_SAAS",
+    "typography": {
+        "font_family_heading": "Plus Jakarta Sans, sans-serif",
+        "font_family_body": "Plus Jakarta Sans, sans-serif",
+        "font_family_mono": "JetBrains Mono, monospace",
+        "import_statement": "@import \"@fontsource-variable/plus-jakarta-sans\";\n@import \"@fontsource-variable/jetbrains-mono\";",
+        "scale_px": {
+            "display": 48,
+            "h1": 36,
+            "h2": 28,
+            "h3": 20,
+            "h4": 16,
+            "body": 14,
+            "caption": 12
+        },
+        "rules": {
+            "headings": "tracking-tight font-semibold text-slate-900 dark:text-slate-100",
+            "labels": "uppercase tracking-[0.15em] text-[11px] font-bold text-slate-500",
+            "body": "leading-relaxed text-slate-600 dark:text-slate-300 text-sm",
+            "currency_numbers": "font-mono font-medium tracking-tight text-slate-900"
+        }
+    },
+    "colors": {
+        "primary": "#4F46E5",
+        "primary_hover": "#4338CA",
+        "primary_light": "#EEF2FF",
+        "accent": "#4F46E5",
+        "on_accent": "#FFFFFF",
+        "surfaces": [
+            {
+                "name": "sidebar",
+                "kind": "solid",
+                "bg": "#020617",
+                "on_bg": "#F8FAFC",
+                "on_bg_muted": "#94A3B8",
+                "roles": {
+                    "active_item_bg": "#1E1B4B",
+                    "active_item_text": "#818CF8",
+                    "border": "#0F172A",
+                    "badge_bg": "#4F46E5",
+                    "badge_text": "#FFFFFF"
+                }
+            },
+            {
+                "name": "page",
+                "kind": "solid",
+                "bg": "#F8FAFC",
+                "on_bg": "#0F172A",
+                "on_bg_muted": "#64748B",
+                "roles": {
+                    "link": "#4F46E5",
+                    "error": "#DC2626",
+                    "success": "#16A34A",
+                    "warning": "#D97706",
+                    "border": "#E2E8F0"
+                }
+            },
+            {
+                "name": "panel",
+                "kind": "solid",
+                "bg": "#FFFFFF",
+                "on_bg": "#0F172A",
+                "on_bg_muted": "#64748B",
+                "roles": {
+                    "border": "#E2E8F0",
+                    "border_focus": "#6366F1",
+                    "hover_row": "#F1F5F9",
+                    "subtle_bg": "#F8FAFC"
+                }
+            },
+            {
+                "name": "inverse",
+                "kind": "solid",
+                "bg": "#0F172A",
+                "on_bg": "#F8FAFC",
+                "on_bg_muted": "#94A3B8"
+            },
+            {
+                "name": "auth_card",
+                "kind": "solid",
+                "bg": "#FFFFFF",
+                "on_bg": "#0F172A",
+                "on_bg_muted": "#64748B",
+                "roles": {
+                    "demo_admin_btn_bg": "#0F172A",
+                    "demo_admin_btn_text": "#FFFFFF",
+                    "demo_sales_btn_bg": "#EEF2FF",
+                    "demo_sales_btn_text": "#4338CA"
+                }
+            },
+            {
+                "name": "calling_active_hud",
+                "kind": "solid",
+                "bg": "#0F172A",
+                "on_bg": "#F8FAFC",
+                "on_bg_muted": "#94A3B8",
+                "roles": {
+                    "pulse_ring": "#22C55E",
+                    "timer_text": "#38BDF8",
+                    "badge_source": "#312E81"
+                }
+            }
+        ]
+    },
+    "entry_surfaces": {
+        "/login": "split branded auth screen — left showcase panel with live metrics highlight and platform telemetry, right high-converting card with 1-click Demo Quick Access for Admin & Sales",
+        "/": "dashboard layout with fixed slate-950 sidebar on desktop, slide-out drawer on mobile, top breadcrumb bar with active role badge and high-contrast KPI metrics grid"
+    },
+    "layouts": {
+        "shell": {
+            "sidebar_width": "w-64",
+            "mobile_drawer": "fixed inset-0 z-50 bg-black/60 backdrop-blur-sm lg:hidden with slide-in left drawer (w-72 bg-slate-950 p-6)",
+            "header_height": "h-16",
+            "main_padding": "p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto space-y-6"
+        },
+        "kpi_grid": "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6",
+        "kanban_grid": "grid grid-cols-1 md:grid-cols-5 gap-4 overflow-x-auto pb-4",
+        "calling_console": "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
+    },
+    "motion": {
+        "transitions": "transition-colors duration-150 ease-out, transition-opacity duration-150 ease-out",
+        "modal_enter": "animate-in fade-in zoom-in-95 duration-200",
+        "drawer_enter": "animate-in slide-in-from-left duration-200",
+        "button_active": "active:scale-[0.98] transition-transform duration-100"
+    },
+    "accessibility": {
+        "focus_states": "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2",
+        "contrast_standard": "WCAG AA (minimum 4.5:1 for body and labels, 3:1 for large graphical elements)",
+        "prefers_reduced_motion": "motion-reduce:transition-none motion-reduce:animate-none",
+        "form_labels": "All inputs paired with explicit <Label> elements and aria-describedby for validation messages",
+        "test_id_convention": "kebab-case descriptive tokens on all buttons, links, inputs, metrics, and modals"
+    },
+    "component_guidelines": {
+        "sidebar": {
+            "style": "bg-slate-950 text-slate-300 border-r border-slate-900 flex flex-col h-full",
+            "brand_header": "flex items-center gap-3 px-6 py-5 border-b border-slate-900 font-bold text-white text-lg tracking-tight",
+            "nav_item": "flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all hover:bg-slate-900 hover:text-white data-[active=true]:bg-indigo-950/80 data-[active=true]:text-indigo-400 data-[active=true]:font-semibold",
+            "role_indicator": "inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-medium uppercase tracking-wider bg-slate-800 text-slate-300"
+        },
+        "kpi_card": {
+            "style": "bg-white p-5 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden group hover:border-slate-300 transition-all",
+            "top_row": "flex items-center justify-between text-xs font-semibold text-slate-500 uppercase tracking-wider",
+            "value_row": "mt-2 text-2xl sm:text-3xl font-bold text-slate-900 font-mono tracking-tight",
+            "sub_row": "mt-2 flex items-center gap-2 text-xs text-slate-600"
+        },
+        "kanban_column": {
+            "container": "bg-slate-100/80 rounded-xl p-3 border border-slate-200/80 flex flex-col min-h-[500px]",
+            "header": "flex items-center justify-between pb-3 px-1 border-b border-slate-200 font-semibold text-xs uppercase tracking-wider text-slate-700",
+            "card": "bg-white p-4 rounded-lg border border-slate-200 shadow-xs hover:shadow-md hover:border-indigo-300 transition-all cursor-grab active:cursor-grabbing space-y-2"
+        },
+        "calling_hud": {
+            "container": "bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-xl col-span-12 lg:col-span-8",
+            "lead_profile": "flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5",
+            "dialer_button": "inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-900/40 text-base transition-all active:scale-[0.98]",
+            "end_call_button": "inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl shadow-lg shadow-rose-900/40 text-base transition-all active:scale-[0.98]"
+        },
+        "disposition_modal": {
+            "style": "bg-white rounded-2xl p-6 max-w-lg w-full border border-slate-200 shadow-2xl space-y-5",
+            "badge_pills": "grid grid-cols-2 sm:grid-cols-4 gap-2",
+            "pill_button": "py-2.5 px-3 rounded-lg border text-xs font-semibold text-center transition-all data-[selected=true]:bg-indigo-600 data-[selected=true]:text-white data-[selected=true]:border-indigo-600 data-[selected=false]:bg-slate-50 data-[selected=false]:text-slate-700 data-[selected=false]:border-slate-200 hover:border-slate-300"
+        }
+    },
+    "instructions_to_main_agent": [
+        "1. RBAC & JWT AUTH: Implement JWT auth in FastAPI with httpOnly cookie or local session tokens. Provide 1-click login buttons 'Login as Admin' (admin@adgrowgen.com) and 'Login as Sales/Client' (sales@adgrowgen.com) on /login screen.",
+        "2. ROLE FILTERING: Admins have access to all 7 modules: Overview Dashboard, Centralized Ad Hub, CRM & Pipeline, Instant Lead Automation, Sales Calling Queue, Customer Support Desk, and Administration. Sales users ONLY see: Overview Dashboard, CRM & Pipeline, Sales Calling Queue, Customer Support Desk.",
+        "3. MOBILE RESPONSIVENESS: Build a full slide-out Sheet drawer for mobile viewports (<1024px) triggered by a Hamburger icon in the top header. Do not hide desktop links behind hamburger on large screens.",
+        "4. INR CURRENCY: Format all sales, deals, and ad spend values with Indian Rupee symbol '₹' and Indian numbering format (e.g. ₹24,50,000 / ₹1,20,000).",
+        "5. DATA INTEGRITY & TESTIDS: Add data-testid attributes on all critical controls: 'login-email-input', 'login-password-input', 'login-submit-btn', 'login-demo-admin-btn', 'login-demo-sales-btn', 'sidebar-link-dashboard', 'sidebar-link-adhub', 'sidebar-link-crm', 'sidebar-link-automation', 'sidebar-link-calling', 'sidebar-link-support', 'sidebar-link-admin', 'kpi-metric-total-leads', 'kpi-metric-sales-won', 'add-lead-btn', 'export-csv-btn', 'lead-row-0', 'kanban-card-0', 'dialer-btn', 'end-call-btn', 'disposition-modal-submit-btn', 'automation-rule-save-btn', 'support-ticket-ai-toggle', 'team-add-member-btn', etc.",
+        "6. POST-CALL DISPOSITION: In the Sales Calling Queue, clicking 'End Call' MUST open the mandatory Disposition Modal with outcomes: Interested, Callback Scheduled, No Answer, Deal Won (with Deal Value ₹ input field), Call Notes textarea, Next Follow-up Datetime picker, and action buttons 'Submit & Call Next', 'Take Break / Pause Queue', 'Exit'.",
+        "7. AI VOICE AGENT SIMULATION: In Support Desk, provide an Inbound AI Voice Agent toggle switch, Knowledge Base system prompt editor, and an interactive 'Test Your Agent' text chat simulator with instant AI-like automated responses based on the prompt.",
+        "8. INSTANT AUTOMATION & DISPATCH: Automation module includes WhatsApp & Email rule trigger configuration, template token editor ({{name}}, {{phone}}, {{requirement}}, {{source}}), and live simulation dispatch logger table.",
+        "9. SEED DATA: Ensure seed.py seeds rich, realistic Indian B2B & B2C leads (+91-9876543210, etc.), realistic campaign data (Meta, Google Ads, LinkedIn Ads), active tickets, calling queue items, and automation rules."
+    ],
+    "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": {
+        "anti_ai_slop": "Do not use generic centered layouts or muddy purple/indigo full-screen gradients. Keep the canvas clean #F8FAFC, crisp 1px borders #E2E8F0, dark slate-950 sidebar #020617, and purposeful #4F46E5 indigo primary triggers.",
+        "icons": "Use lucide-react exclusively. Never use AI emojis (🤖🧠💭💡) as icon replacements.",
+        "toasts": "Use Sonner for toast notifications ('Lead added', 'Campaign dispatched', 'Call disposition saved', 'Ticket updated')."
+    }
+}
