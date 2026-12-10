@@ -4,11 +4,12 @@ import { UserPlus } from "lucide-react";
 import { toast } from "sonner";
 import { apiGet, apiPatch, apiPost, errorMessage } from "@/lib/api";
 import type { MemberOut, Role } from "@/types/api";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+
+const inputCls =
+    "mt-1 rounded-xl bg-[#090C14] border border-white/[0.1] text-[#F9FAFB] placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500";
 
 export default function TeamPage() {
     const qc = useQueryClient();
@@ -48,73 +49,86 @@ export default function TeamPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-2xl font-bold tracking-tight">Team &amp; Role Access</h2>
-                <p className="text-sm text-slate-400">Manage Admin, Sales (Auto-Dialer), and Support accounts.</p>
+                <h1 className="text-2xl font-bold tracking-tight text-[#F9FAFB]">Team &amp; Role Access</h1>
+                <p className="mt-1 text-sm text-[#9CA3AF]">Manage Admin, Sales (Auto-Dialer), and Support accounts.</p>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-12">
-                <Card className="lg:col-span-4 border-slate-800 bg-slate-900 text-slate-100 h-fit">
-                    <CardHeader>
-                        <CardTitle className="text-base flex items-center gap-2"><UserPlus className="h-4 w-4 text-cyan-400" /> Invite Member</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                createMember.mutate();
-                            }}
-                            className="space-y-3"
+                <div className="lg:col-span-4 rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 h-fit space-y-4">
+                    <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB] flex items-center gap-2">
+                        <UserPlus className="h-4 w-4 text-emerald-400" /> Invite Member
+                    </h2>
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            createMember.mutate();
+                        }}
+                        className="space-y-3"
+                    >
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Name</Label>
+                            <Input value={name} onChange={(e) => setName(e.target.value)} required className={inputCls} />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Email</Label>
+                            <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputCls} />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Phone (optional)</Label>
+                            <Input value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} placeholder="9876543210" />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Role</Label>
+                            <select
+                                value={role}
+                                onChange={(e) => setRole(e.target.value as Role)}
+                                className="mt-1 w-full rounded-xl border border-white/[0.1] bg-[#090C14] px-3 py-2 text-sm text-[#F9FAFB] outline-none focus:border-emerald-500"
+                            >
+                                <option value="sales">Sales</option>
+                                <option value="support">Support</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Initial Password</Label>
+                            <Input value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className={inputCls} />
+                        </div>
+                        <Button
+                            type="submit"
+                            disabled={createMember.isPending}
+                            className="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold emerald-glow"
                         >
-                            <div>
-                                <Label>Name</Label>
-                                <Input value={name} onChange={(e) => setName(e.target.value)} required className="mt-1 bg-slate-950 border-slate-700" />
-                            </div>
-                            <div>
-                                <Label>Email</Label>
-                                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required className="mt-1 bg-slate-950 border-slate-700" />
-                            </div>
-                            <div>
-                                <Label>Phone (optional)</Label>
-                                <Input value={phone} onChange={(e) => setPhone(e.target.value)} className="mt-1 bg-slate-950 border-slate-700" placeholder="9876543210" />
-                            </div>
-                            <div>
-                                <Label>Role</Label>
-                                <select
-                                    value={role}
-                                    onChange={(e) => setRole(e.target.value as Role)}
-                                    className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
-                                >
-                                    <option value="sales">Sales</option>
-                                    <option value="support">Support</option>
-                                    <option value="admin">Admin</option>
-                                </select>
-                            </div>
-                            <div>
-                                <Label>Initial Password</Label>
-                                <Input value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} className="mt-1 bg-slate-950 border-slate-700" />
-                            </div>
-                            <Button type="submit" disabled={createMember.isPending} className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold">
-                                Create Account
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                            Create Account
+                        </Button>
+                    </form>
+                </div>
 
-                <Card className="lg:col-span-8 border-slate-800 bg-slate-900 text-slate-100">
-                    <CardHeader><CardTitle className="text-base">Members ({members.length})</CardTitle></CardHeader>
-                    <CardContent className="space-y-2.5">
+                <div className="lg:col-span-8 rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-3">
+                    <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB]">Members ({members.length})</h2>
+                    <div className="space-y-2.5">
                         {members.map((m) => (
-                            <div key={m.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 flex flex-wrap items-center justify-between gap-3">
+                            <div
+                                key={m.id}
+                                className="rounded-xl border border-white/[0.06] bg-[#121622] hover:bg-[#161B29] p-3.5 flex flex-wrap items-center justify-between gap-3 transition-all"
+                            >
                                 <div>
-                                    <div className="font-semibold text-sm">{m.name}</div>
-                                    <div className="text-xs text-slate-400">{m.email} {m.phone ? `· ${m.phone}` : ""}</div>
+                                    <div className="font-semibold text-sm text-[#F9FAFB]">{m.name}</div>
+                                    <div className="text-xs text-[#9CA3AF]">
+                                        {m.email} {m.phone ? `· ${m.phone}` : ""}
+                                    </div>
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <Badge variant="outline" className="capitalize border-slate-700">{m.role}</Badge>
+                                    <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-0.5 text-xs capitalize text-cyan-400">
+                                        {m.role}
+                                    </span>
                                     <Button
                                         size="sm"
                                         variant="outline"
-                                        className={m.active ? "border-emerald-600 text-emerald-300" : "border-rose-700 text-rose-300"}
+                                        className={`rounded-lg ${
+                                            m.active
+                                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                                                : "border-rose-500/30 bg-rose-500/10 text-rose-400"
+                                        }`}
                                         onClick={() => updateMember.mutate({ id: m.id, payload: { active: !m.active } })}
                                     >
                                         {m.active ? "Active" : "Disabled"}
@@ -122,8 +136,8 @@ export default function TeamPage() {
                                 </div>
                             </div>
                         ))}
-                    </CardContent>
-                </Card>
+                    </div>
+                </div>
             </div>
         </div>
     );

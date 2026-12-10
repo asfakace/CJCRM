@@ -4,17 +4,18 @@ import { Bot, LifeBuoy, Send } from "lucide-react";
 import { toast } from "sonner";
 import { apiGet, apiPatch, apiPost, apiPut, apiStreamSse, errorMessage } from "@/lib/api";
 import type { Ticket, TicketPriority, TicketStatus, VoiceAgentSettings } from "@/types/api";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
 
 interface ChatTurn {
     role: "user" | "assistant";
     text: string;
 }
+
+const inputCls =
+    "rounded-xl bg-[#090C14] border border-white/[0.1] text-[#F9FAFB] placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500";
 
 export default function SupportPage() {
     const qc = useQueryClient();
@@ -27,19 +28,16 @@ export default function SupportPage() {
         queryFn: () => apiGet<VoiceAgentSettings>("/support/voice-agent"),
     });
 
-    // Ticket form
     const [subject, setSubject] = useState("");
     const [customerName, setCustomerName] = useState("");
     const [customerPhone, setCustomerPhone] = useState("");
     const [priority, setPriority] = useState<TicketPriority>("medium");
 
-    // Voice Agent settings
     const [enabled, setEnabled] = useState(true);
     const [agentName, setAgentName] = useState("Aria");
     const [greeting, setGreeting] = useState("");
     const [prompt, setPrompt] = useState("");
 
-    // Test AI chat
     const [sessionId, setSessionId] = useState<string | null>(null);
     const [chatInput, setChatInput] = useState("");
     const [streaming, setStreaming] = useState(false);
@@ -136,62 +134,72 @@ export default function SupportPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-2xl font-bold tracking-tight">Support Desk &amp; AI Voice Agent</h2>
-                <p className="text-sm text-slate-400">Customer tickets and standard knowledge-base streaming voice simulator.</p>
+                <h1 className="text-2xl font-bold tracking-tight text-[#F9FAFB]">Support Desk &amp; AI Voice Agent</h1>
+                <p className="mt-1 text-sm text-[#9CA3AF]">
+                    Customer tickets and standard knowledge-base streaming voice simulator.
+                </p>
             </div>
 
             <div className="grid gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-6 space-y-6">
-                    <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                        <CardHeader>
-                            <CardTitle className="text-base flex items-center gap-2"><LifeBuoy className="h-4 w-4 text-cyan-400" /> Raise Support Ticket</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <form
-                                onSubmit={(e) => {
-                                    e.preventDefault();
-                                    createTicket.mutate();
-                                }}
-                                className="space-y-3"
-                            >
-                                <Input value={subject} onChange={(e) => setSubject(e.target.value)} required placeholder="Issue subject..." className="bg-slate-950 border-slate-700" />
-                                <div className="grid grid-cols-2 gap-2">
-                                    <Input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required placeholder="Customer name" className="bg-slate-950 border-slate-700" />
-                                    <Input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Phone" className="bg-slate-950 border-slate-700" />
-                                </div>
-                                <div className="flex gap-2">
-                                    <select
-                                        value={priority}
-                                        onChange={(e) => setPriority(e.target.value as TicketPriority)}
-                                        className="rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
-                                    >
-                                        <option value="low">Low</option>
-                                        <option value="medium">Medium</option>
-                                        <option value="high">High</option>
-                                    </select>
-                                    <Button type="submit" disabled={createTicket.isPending} className="flex-1 bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold">
-                                        Create Ticket
-                                    </Button>
-                                </div>
-                            </form>
-                        </CardContent>
-                    </Card>
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-4">
+                        <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB] flex items-center gap-2">
+                            <LifeBuoy className="h-4 w-4 text-emerald-400" /> Raise Support Ticket
+                        </h2>
+                        <form
+                            onSubmit={(e) => {
+                                e.preventDefault();
+                                createTicket.mutate();
+                            }}
+                            className="space-y-3"
+                        >
+                            <Input value={subject} onChange={(e) => setSubject(e.target.value)} required placeholder="Issue subject..." className={inputCls} />
+                            <div className="grid grid-cols-2 gap-2.5">
+                                <Input value={customerName} onChange={(e) => setCustomerName(e.target.value)} required placeholder="Customer name" className={inputCls} />
+                                <Input value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} placeholder="Phone" className={inputCls} />
+                            </div>
+                            <div className="flex gap-2.5">
+                                <select
+                                    value={priority}
+                                    onChange={(e) => setPriority(e.target.value as TicketPriority)}
+                                    className="rounded-xl border border-white/[0.1] bg-[#090C14] px-3 py-2 text-sm text-[#F9FAFB] outline-none focus:border-emerald-500"
+                                >
+                                    <option value="low">Low</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                                <Button
+                                    type="submit"
+                                    disabled={createTicket.isPending}
+                                    className="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold emerald-glow"
+                                >
+                                    Create Ticket
+                                </Button>
+                            </div>
+                        </form>
+                    </div>
 
-                    <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                        <CardHeader><CardTitle className="text-base">Tickets ({tickets.length})</CardTitle></CardHeader>
-                        <CardContent className="space-y-2.5 max-h-80 overflow-y-auto">
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-3">
+                        <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB]">Tickets ({tickets.length})</h2>
+                        <div className="space-y-2.5 max-h-80 overflow-y-auto pr-1">
                             {tickets.map((t) => (
-                                <div key={t.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2">
+                                <div key={t.id} className="rounded-xl border border-white/[0.06] bg-[#121622] p-3.5 space-y-2">
                                     <div className="flex items-center justify-between gap-2">
-                                        <span className="font-semibold text-sm">{t.number} · {t.subject}</span>
-                                        <Badge variant="outline" className="capitalize border-slate-700">{t.priority}</Badge>
+                                        <span className="font-semibold text-sm text-[#F9FAFB]">
+                                            {t.number} · {t.subject}
+                                        </span>
+                                        <span className="rounded-full border border-cyan-500/20 bg-cyan-500/10 px-2.5 py-0.5 text-xs capitalize text-cyan-400">
+                                            {t.priority}
+                                        </span>
                                     </div>
-                                    <div className="flex items-center justify-between text-xs text-slate-400">
-                                        <span>{t.customer_name} {t.customer_phone}</span>
+                                    <div className="flex items-center justify-between text-xs text-[#9CA3AF]">
+                                        <span>
+                                            {t.customer_name} {t.customer_phone}
+                                        </span>
                                         <select
                                             value={t.status}
                                             onChange={(e) => updateTicketStatus.mutate({ id: t.id, status: e.target.value as TicketStatus })}
-                                            className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-200"
+                                            className="rounded-lg border border-white/[0.1] bg-[#090C14] px-2 py-1 text-xs text-[#F9FAFB] outline-none focus:border-emerald-500"
                                         >
                                             <option value="open">Open</option>
                                             <option value="in_progress">In Progress</option>
@@ -200,70 +208,82 @@ export default function SupportPage() {
                                     </div>
                                 </div>
                             ))}
-                        </CardContent>
-                    </Card>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="lg:col-span-6 space-y-6">
-                    <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                        <CardHeader className="flex flex-row items-center justify-between">
-                            <CardTitle className="text-base flex items-center gap-2"><Bot className="h-4 w-4 text-cyan-400" /> AI Voice Agent Config</CardTitle>
-                            <Badge variant="outline" className="border-slate-700">Calls handled: {agent?.calls_handled ?? 0}</Badge>
-                        </CardHeader>
-                        <CardContent className="space-y-3">
-                            <div className="flex items-center justify-between">
-                                <Label>Agent Enabled</Label>
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="outline"
-                                    className={enabled ? "border-emerald-500 text-emerald-300" : "border-slate-700 text-slate-400"}
-                                    onClick={() => setEnabled((v) => !v)}
-                                >
-                                    {enabled ? "ON" : "OFF"}
-                                </Button>
-                            </div>
-                            <Input value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Agent name" className="bg-slate-950 border-slate-700" />
-                            <Input value={greeting} onChange={(e) => setGreeting(e.target.value)} placeholder="Opening greeting" className="bg-slate-950 border-slate-700" />
-                            <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={4} placeholder="Knowledge base prompt..." className="bg-slate-950 border-slate-700 text-xs" />
-                            <Button type="button" onClick={() => saveAgent.mutate()} className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold">
-                                Save Agent Settings
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-3">
+                        <div className="flex items-center justify-between">
+                            <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB] flex items-center gap-2">
+                                <Bot className="h-4 w-4 text-emerald-400" /> AI Voice Agent Config
+                            </h2>
+                            <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-xs text-[#9CA3AF]">
+                                Calls handled: {agent?.calls_handled ?? 0}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between pt-1">
+                            <Label className="text-xs text-[#9CA3AF]">Agent Enabled</Label>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className={`rounded-lg ${
+                                    enabled
+                                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                                        : "border-white/[0.08] bg-white/[0.03] text-[#9CA3AF]"
+                                }`}
+                                onClick={() => setEnabled((v) => !v)}
+                            >
+                                {enabled ? "ON" : "OFF"}
                             </Button>
-                        </CardContent>
-                    </Card>
+                        </div>
+                        <Input value={agentName} onChange={(e) => setAgentName(e.target.value)} placeholder="Agent name" className={inputCls} />
+                        <Input value={greeting} onChange={(e) => setGreeting(e.target.value)} placeholder="Opening greeting" className={inputCls} />
+                        <Textarea value={prompt} onChange={(e) => setPrompt(e.target.value)} rows={4} placeholder="Knowledge base prompt..." className={`${inputCls} text-xs`} />
+                        <Button
+                            type="button"
+                            onClick={() => saveAgent.mutate()}
+                            className="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold emerald-glow"
+                        >
+                            Save Agent Settings
+                        </Button>
+                    </div>
 
-                    <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                        <CardHeader><CardTitle className="text-base">Test Voice Agent (SSE Stream)</CardTitle></CardHeader>
-                        <CardContent className="space-y-3">
-                            <div className="h-52 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-2 text-xs">
-                                {turns.length === 0 && (
-                                    <p className="text-slate-500">Ask about AdGrowGen plans, Meta sync issues, GST invoices, or support hours...</p>
-                                )}
-                                {turns.map((turn, idx) => (
-                                    <div key={idx} className={turn.role === "user" ? "text-right" : "text-left"}>
-                                        <span
-                                            className={`inline-block rounded-lg px-3 py-2 max-w-[85%] ${
-                                                turn.role === "user" ? "bg-cyan-400 text-slate-950 font-medium" : "bg-slate-800 text-slate-100"
-                                            }`}
-                                        >
-                                            {turn.text || "..."}
-                                        </span>
-                                    </div>
-                                ))}
-                            </div>
-                            <form onSubmit={sendChat} className="flex gap-2">
-                                <Input
-                                    value={chatInput}
-                                    onChange={(e) => setChatInput(e.target.value)}
-                                    placeholder="Ask the AI voice agent..."
-                                    className="bg-slate-950 border-slate-700"
-                                />
-                                <Button type="submit" disabled={streaming} className="bg-cyan-400 text-slate-950 hover:bg-cyan-300">
-                                    <Send className="h-4 w-4" />
-                                </Button>
-                            </form>
-                        </CardContent>
-                    </Card>
+                    <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-3">
+                        <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB]">Test Voice Agent (SSE Stream)</h2>
+                        <div className="h-52 overflow-y-auto rounded-xl border border-white/[0.08] bg-[#090C14] p-3.5 space-y-2.5 text-xs">
+                            {turns.length === 0 && (
+                                <p className="text-slate-500">
+                                    Ask about AdGrowGen plans, Meta sync issues, GST invoices, or support hours...
+                                </p>
+                            )}
+                            {turns.map((turn, idx) => (
+                                <div key={idx} className={turn.role === "user" ? "text-right" : "text-left"}>
+                                    <span
+                                        className={`inline-block rounded-xl px-3 py-2 max-w-[85%] ${
+                                            turn.role === "user"
+                                                ? "bg-emerald-500 text-slate-950 font-medium"
+                                                : "bg-[#161B29] border border-white/[0.06] text-[#F9FAFB]"
+                                        }`}
+                                    >
+                                        {turn.text || "..."}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+                        <form onSubmit={sendChat} className="flex gap-2">
+                            <Input
+                                value={chatInput}
+                                onChange={(e) => setChatInput(e.target.value)}
+                                placeholder="Ask the AI voice agent..."
+                                className={inputCls}
+                            />
+                            <Button type="submit" disabled={streaming} className="rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950">
+                                <Send className="h-4 w-4" />
+                            </Button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

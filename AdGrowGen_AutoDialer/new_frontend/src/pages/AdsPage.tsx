@@ -5,12 +5,13 @@ import { toast } from "sonner";
 import { apiGet, apiPost, apiPut, errorMessage } from "@/lib/api";
 import { formatInr } from "@/lib/nav";
 import type { AdAccountOut, AdPlatform, Campaign } from "@/types/api";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Badge } from "@/components/ui/badge";
+
+const inputCls =
+    "mt-1 rounded-xl bg-[#090C14] border border-white/[0.1] text-[#F9FAFB] placeholder:text-slate-500 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500";
 
 export default function AdsPage() {
     const qc = useQueryClient();
@@ -93,163 +94,197 @@ export default function AdsPage() {
     return (
         <div className="space-y-6">
             <div>
-                <h2 className="text-2xl font-bold tracking-tight">Ad Hub &amp; Campaigns</h2>
-                <p className="text-sm text-slate-400">Connect Meta, Google, and LinkedIn ad accounts and launch campaigns.</p>
+                <h1 className="text-2xl font-bold tracking-tight text-[#F9FAFB]">Ad Hub &amp; Campaigns</h1>
+                <p className="mt-1 text-sm text-[#9CA3AF]">
+                    Connect Meta, Google, and LinkedIn ad accounts and launch campaigns.
+                </p>
             </div>
 
             <div className="grid gap-4 md:grid-cols-3">
                 {accounts.map((acc) => (
-                    <Card key={acc.id} className="border-slate-800 bg-slate-900 text-slate-100">
-                        <CardHeader className="pb-2">
-                            <div className="flex items-center justify-between">
-                                <CardTitle className="text-base">{acc.label}</CardTitle>
-                                <Badge className={acc.connected ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-400"}>
-                                    {acc.connected ? "Connected" : "Disconnected"}
-                                </Badge>
+                    <div
+                        key={acc.id}
+                        className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-5 hover:bg-[#161B29] hover:border-white/[0.14] transition-all space-y-3"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <h2 className="text-base font-semibold text-[#F9FAFB]">{acc.label}</h2>
+                            <span
+                                className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                                    acc.connected
+                                        ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400"
+                                        : "border-white/[0.08] bg-white/[0.04] text-[#9CA3AF]"
+                                }`}
+                            >
+                                {acc.connected ? "Connected" : "Disconnected"}
+                            </span>
+                        </div>
+                        <div className="space-y-1 text-xs text-[#9CA3AF]">
+                            <div>
+                                Webhook: <code className="text-cyan-400">{acc.webhook_path}</code>
                             </div>
-                        </CardHeader>
-                        <CardContent className="space-y-2 text-xs text-slate-400">
-                            <div>Webhook: <code className="text-cyan-300">{acc.webhook_path}</code></div>
-                            <div>Leads Synced: <span className="text-slate-200 font-semibold">{acc.leads_synced}</span></div>
-                            <div>Monthly Spend: <span className="text-slate-200 font-semibold">{formatInr(acc.monthly_spend)}</span></div>
-                            {acc.connected && (
-                                <Button
-                                    type="button"
-                                    size="sm"
-                                    variant="outline"
-                                    className="mt-2 border-slate-700 text-rose-300"
-                                    onClick={() => disconnectAccount.mutate(acc.platform)}
-                                >
-                                    <Unplug className="h-3.5 w-3.5 mr-1" /> Disconnect
-                                </Button>
-                            )}
-                        </CardContent>
-                    </Card>
+                            <div>
+                                Leads Synced: <span className="text-[#F9FAFB] font-semibold">{acc.leads_synced}</span>
+                            </div>
+                            <div>
+                                Monthly Spend: <span className="text-emerald-400 font-semibold">{formatInr(acc.monthly_spend)}</span>
+                            </div>
+                        </div>
+                        {acc.connected && (
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                className="rounded-xl border-white/[0.1] bg-white/[0.03] hover:bg-rose-500/10 text-rose-300"
+                                onClick={() => disconnectAccount.mutate(acc.platform)}
+                            >
+                                <Unplug className="h-3.5 w-3.5 mr-1.5" /> Disconnect
+                            </Button>
+                        )}
+                    </div>
                 ))}
             </div>
 
             <div className="grid gap-6 lg:grid-cols-2">
-                <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                    <CardHeader>
-                        <CardTitle className="text-base flex items-center gap-2"><Plug className="h-4 w-4 text-cyan-400" /> Configure Ad Account</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                connectAccount.mutate();
-                            }}
-                            className="space-y-3"
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-4">
+                    <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB] flex items-center gap-2">
+                        <Plug className="h-4 w-4 text-emerald-400" /> Configure Ad Account
+                    </h2>
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            connectAccount.mutate();
+                        }}
+                        className="space-y-3"
+                    >
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Platform</Label>
+                            <select
+                                value={platform}
+                                onChange={(e) => setPlatform(e.target.value as AdPlatform)}
+                                className="mt-1 w-full rounded-xl border border-white/[0.1] bg-[#090C14] px-3 py-2 text-sm text-[#F9FAFB] outline-none focus:border-emerald-500"
+                            >
+                                <option value="meta">Meta Ads</option>
+                                <option value="google">Google &amp; YouTube Ads</option>
+                                <option value="linkedin">LinkedIn Ads</option>
+                            </select>
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">App / Client ID</Label>
+                            <Input value={appId} onChange={(e) => setAppId(e.target.value)} required className={inputCls} placeholder="client-id-123" />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Ad Account ID</Label>
+                            <Input value={accountId} onChange={(e) => setAccountId(e.target.value)} required className={inputCls} placeholder="act_998877" />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Access Token</Label>
+                            <Input value={accessToken} onChange={(e) => setAccessToken(e.target.value)} className={inputCls} placeholder="token-xyz" />
+                        </div>
+                        <Button
+                            type="submit"
+                            disabled={connectAccount.isPending}
+                            className="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold emerald-glow"
                         >
-                            <div>
-                                <Label>Platform</Label>
-                                <select
-                                    value={platform}
-                                    onChange={(e) => setPlatform(e.target.value as AdPlatform)}
-                                    className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-sm"
-                                >
-                                    <option value="meta">Meta Ads</option>
-                                    <option value="google">Google &amp; YouTube Ads</option>
-                                    <option value="linkedin">LinkedIn Ads</option>
-                                </select>
-                            </div>
-                            <div>
-                                <Label>App / Client ID</Label>
-                                <Input value={appId} onChange={(e) => setAppId(e.target.value)} required className="mt-1 bg-slate-950 border-slate-700" placeholder="client-id-123" />
-                            </div>
-                            <div>
-                                <Label>Ad Account ID</Label>
-                                <Input value={accountId} onChange={(e) => setAccountId(e.target.value)} required className="mt-1 bg-slate-950 border-slate-700" placeholder="act_998877" />
-                            </div>
-                            <div>
-                                <Label>Access Token</Label>
-                                <Input value={accessToken} onChange={(e) => setAccessToken(e.target.value)} className="mt-1 bg-slate-950 border-slate-700" placeholder="token-xyz" />
-                            </div>
-                            <Button type="submit" disabled={connectAccount.isPending} className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold">
-                                Save &amp; Connect
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                            Save &amp; Connect
+                        </Button>
+                    </form>
+                </div>
 
-                <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                    <CardHeader>
-                        <CardTitle className="text-base flex items-center gap-2"><Megaphone className="h-4 w-4 text-cyan-400" /> Publish Campaign</CardTitle>
-                    </CardHeader>
-                    <CardContent>
-                        <form
-                            onSubmit={(e) => {
-                                e.preventDefault();
-                                publishCampaign.mutate();
-                            }}
-                            className="space-y-3"
+                <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-4">
+                    <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB] flex items-center gap-2">
+                        <Megaphone className="h-4 w-4 text-emerald-400" /> Publish Campaign
+                    </h2>
+                    <form
+                        onSubmit={(e) => {
+                            e.preventDefault();
+                            publishCampaign.mutate();
+                        }}
+                        className="space-y-3"
+                    >
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Title</Label>
+                            <Input value={title} onChange={(e) => setTitle(e.target.value)} required className={inputCls} placeholder="Q4 Growth Sprint" />
+                        </div>
+                        <div>
+                            <Label className="text-xs text-[#9CA3AF]">Ad Copy</Label>
+                            <Textarea value={copyText} onChange={(e) => setCopyText(e.target.value)} required rows={3} className={inputCls} placeholder="Book a free 15-min automation audit today." />
+                        </div>
+                        <div className="grid grid-cols-2 gap-3">
+                            <div>
+                                <Label className="text-xs text-[#9CA3AF]">Daily Budget (INR)</Label>
+                                <Input type="number" min={100} value={dailyBudget} onChange={(e) => setDailyBudget(e.target.value)} className={inputCls} />
+                            </div>
+                            <div>
+                                <Label className="text-xs text-[#9CA3AF]">Platforms</Label>
+                                <div className="mt-2 flex gap-2">
+                                    {(["meta", "google", "linkedin"] as AdPlatform[]).map((p) => (
+                                        <button
+                                            key={p}
+                                            type="button"
+                                            onClick={() => togglePlat(p)}
+                                            className={`rounded-lg px-2.5 py-1 text-xs capitalize border transition-all ${
+                                                selectedPlatforms.includes(p)
+                                                    ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-400 font-medium"
+                                                    : "border-white/[0.08] bg-[#090C14] text-[#9CA3AF]"
+                                            }`}
+                                        >
+                                            {p}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                        <Button
+                            type="submit"
+                            disabled={publishCampaign.isPending || selectedPlatforms.length === 0}
+                            className="w-full h-10 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold emerald-glow"
                         >
-                            <div>
-                                <Label>Title</Label>
-                                <Input value={title} onChange={(e) => setTitle(e.target.value)} required className="mt-1 bg-slate-950 border-slate-700" placeholder="Q4 Growth Sprint" />
-                            </div>
-                            <div>
-                                <Label>Ad Copy</Label>
-                                <Textarea value={copyText} onChange={(e) => setCopyText(e.target.value)} required rows={3} className="mt-1 bg-slate-950 border-slate-700" placeholder="Book a free 15-min automation audit today." />
-                            </div>
-                            <div className="grid grid-cols-2 gap-3">
-                                <div>
-                                    <Label>Daily Budget (INR)</Label>
-                                    <Input type="number" min={100} value={dailyBudget} onChange={(e) => setDailyBudget(e.target.value)} className="mt-1 bg-slate-950 border-slate-700" />
-                                </div>
-                                <div>
-                                    <Label>Platforms</Label>
-                                    <div className="mt-2 flex gap-2">
-                                        {(["meta", "google", "linkedin"] as AdPlatform[]).map((p) => (
-                                            <button
-                                                key={p}
-                                                type="button"
-                                                onClick={() => togglePlat(p)}
-                                                className={`rounded px-2.5 py-1 text-xs capitalize border ${
-                                                    selectedPlatforms.includes(p)
-                                                        ? "border-cyan-400 bg-cyan-950 text-cyan-200"
-                                                        : "border-slate-700 bg-slate-950 text-slate-400"
-                                                }`}
-                                            >
-                                                {p}
-                                            </button>
-                                        ))}
-                                    </div>
-                                </div>
-                            </div>
-                            <Button type="submit" disabled={publishCampaign.isPending || selectedPlatforms.length === 0} className="w-full bg-cyan-400 text-slate-950 hover:bg-cyan-300 font-semibold">
-                                Publish Campaign
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                            Publish Campaign
+                        </Button>
+                    </form>
+                </div>
             </div>
 
-            <Card className="border-slate-800 bg-slate-900 text-slate-100">
-                <CardHeader><CardTitle className="text-base">Campaigns ({campaigns.length})</CardTitle></CardHeader>
-                <CardContent className="space-y-3">
+            <div className="rounded-2xl border border-white/[0.08] bg-[#0F121C] p-6 space-y-3">
+                <h2 className="text-base font-semibold tracking-tight text-[#F9FAFB]">Campaigns ({campaigns.length})</h2>
+                <div className="space-y-3">
                     {campaigns.map((c) => (
-                        <div key={c.id} className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 flex flex-wrap items-center justify-between gap-3">
+                        <div
+                            key={c.id}
+                            className="rounded-xl border border-white/[0.06] bg-[#121622] hover:bg-[#161B29] p-4 flex flex-wrap items-center justify-between gap-3 transition-all"
+                        >
                             <div>
-                                <div className="font-semibold">{c.title}</div>
-                                <div className="text-xs text-slate-400 mt-0.5">{c.copy_text}</div>
-                                <div className="text-xs text-slate-400 mt-1">
-                                    Budget: {formatInr(c.daily_budget)}/day · {c.leads} leads · {c.clicks} clicks
+                                <div className="font-semibold text-[#F9FAFB]">{c.title}</div>
+                                <div className="text-xs text-[#9CA3AF] mt-0.5">{c.copy_text}</div>
+                                <div className="text-xs text-[#9CA3AF] mt-1">
+                                    Budget: <span className="text-emerald-400 font-medium">{formatInr(c.daily_budget)}/day</span> · {c.leads} leads · {c.clicks} clicks
                                 </div>
                             </div>
                             <div className="flex items-center gap-2">
-                                <Badge className={c.status === "active" ? "bg-emerald-950 text-emerald-300" : "bg-slate-800 text-slate-300"}>
+                                <span
+                                    className={`rounded-full border px-2.5 py-0.5 text-xs font-medium capitalize ${
+                                        c.status === "active"
+                                            ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-400"
+                                            : "border-white/[0.08] bg-white/[0.04] text-[#9CA3AF]"
+                                    }`}
+                                >
                                     {c.status}
-                                </Badge>
-                                <Button type="button" size="sm" variant="outline" className="border-slate-700" onClick={() => toggleCampaign.mutate(c.id)}>
+                                </span>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="outline"
+                                    className="rounded-xl border-white/[0.1] bg-white/[0.03] hover:bg-white/[0.08]"
+                                    onClick={() => toggleCampaign.mutate(c.id)}
+                                >
                                     {c.status === "active" ? <Pause className="h-3.5 w-3.5 mr-1" /> : <Play className="h-3.5 w-3.5 mr-1" />}
                                     {c.status === "active" ? "Pause" : "Resume"}
                                 </Button>
                             </div>
                         </div>
                     ))}
-                </CardContent>
-            </Card>
+                </div>
+            </div>
         </div>
     );
 }
